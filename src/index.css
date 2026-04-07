@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Poppins:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Barlow Condensed", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --color-csk-yellow: #FDB913;
+  --color-csk-gold-dark: #c9940f;
+  --color-csk-blue: #0047A0;
+  --color-csk-blue-light: #1a6fd4;
+  --color-csk-bg: #060810;
+  --color-csk-bg2: #0b0f1a;
+  --color-csk-bg3: #0f1525;
+  --color-csk-text: #e8eaf0;
+  --color-csk-muted: #6b7a99;
+}
+
+:root {
+  cursor: none;
+}
+
+body {
+  background-color: var(--color-csk-bg);
+  color: var(--color-csk-text);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+/* SCANLINE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-csk-bg2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-csk-yellow);
+}
+
+/* Utility for angled elements */
+.btn-angled {
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+.card-angled {
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+}
+
+.stat-card-angled {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.section-pad {
+  padding: 100px 0;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--color-csk-yellow);
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.section-tag::before {
+  content: '';
+  width: 30px;
+  height: 2px;
+  background: var(--color-csk-yellow);
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1;
+  text-transform: uppercase;
+  color: white;
+  letter-spacing: -1px;
+}
+
