@@ -241,21 +241,24 @@ const Hero = () => {
           </motion.div>
         </div>
 
-        <div className="relative h-full flex items-end justify-center overflow-hidden">
+        <div className="relative h-full flex items-end justify-end overflow-hidden pr-6 lg:pr-20">
           <motion.div 
             style={{ y: playerY }}
             className="relative h-[92%] flex items-end"
           >
-            <img 
-              src="https://www.chennaisuperkings.com/CSK_WEB/assets/images/players/dhoni.png" 
-              className="h-full w-auto object-contain object-bottom drop-shadow-[0_0_60px_rgba(253,185,19,0.3)] z-[3]"
-              alt="MS Dhoni"
-              referrerPolicy="no-referrer"
-              onError={(e) => {
-                e.currentTarget.src = "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1200";
-              }}
-            />
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[300px] h-[100px] bg-[radial-gradient(ellipse,rgba(253,185,19,0.4)_0%,transparent_70%)] z-[2] blur-[20px]"></div>
+            <div className="relative h-[95%] aspect-[3/4] border-2 border-csk-yellow/40 rounded-[60px] overflow-hidden bg-gradient-to-b from-csk-yellow/20 via-transparent to-transparent shadow-[0_0_120px_rgba(253,185,19,0.25)] group">
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(253,185,19,0.3)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+              <img 
+                src="https://storage.googleapis.com/m-infra.appspot.com/public/images/2977464a-2545-4752-9598-1e428236087b.png" 
+                className="h-full w-full object-cover object-center drop-shadow-[0_0_60px_rgba(253,185,19,0.3)] z-[3] transition-transform duration-700 group-hover:scale-105"
+                alt="MS Dhoni"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  e.currentTarget.src = "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&q=80&w=1200";
+                }}
+              />
+            </div>
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[400px] h-[150px] bg-[radial-gradient(ellipse,rgba(253,185,19,0.4)_0%,transparent_70%)] z-[2] blur-[30px]"></div>
           </motion.div>
           <div className="absolute right-[-20px] bottom-[-20px] font-heading font-black italic text-[300px] text-transparent leading-none z-[1]" style={{ WebkitTextStroke: '2px rgba(253,185,19,0.08)' }}>
             7
@@ -310,16 +313,16 @@ const ScoreTicker = () => (
         {[...Array(2)].map((_, i) => (
           <React.Fragment key={i}>
             {[
-              { teams: "CSK vs KKR", score: "186/4 (18.2)", status: "In Progress — Chepauk" },
-              { teams: "RCB vs CSK", score: "229/3 | 186", status: "RCB won by 43 runs" },
-              { teams: "PBKS vs CSK", score: "201/5 | 196/6", status: "PBKS won by 5 wkts" },
-              { teams: "CSK vs KKR", score: "Upcoming", status: "Apr 14, 7:30 PM • Chepauk" },
+              { teams: ["CSK", "KKR"], score: "186/4 (18.2)", status: "In Progress — Chepauk" },
+              { teams: ["RCB", "CSK"], score: "229/3 | 186", status: "RCB won by 43 runs" },
+              { teams: ["PBKS", "CSK"], score: "201/5 | 196/6", status: "PBKS won by 5 wkts" },
+              { teams: ["CSK", "KKR"], score: "Upcoming", status: "Apr 14, 7:30 PM • Chepauk" },
             ].map((match, idx) => (
               <div key={idx} className="inline-flex items-center gap-4 font-heading text-[15px] font-semibold tracking-[1px]">
-                <span className="text-csk-text">{match.teams.split(' vs ')[0]}</span>
+                <span className="text-csk-text">{match.teams[0]}</span>
                 <span className="text-csk-yellow font-extrabold">{match.score}</span>
                 <span className="text-csk-muted text-[11px] font-normal">vs</span>
-                <span className="text-csk-text">{match.teams.split(' vs ')[1]}</span>
+                <span className="text-csk-text">{match.teams[1]}</span>
                 <span className="text-[#4caf50] text-[11px] font-normal ml-2">{match.status}</span>
               </div>
             ))}
@@ -545,12 +548,16 @@ const Timeline = () => {
       >
         {[
           { year: 2010, event: "Champions — beat MI by 22 runs. Dhoni's first title.", champion: true },
-          { year: 2011, event: "Champions — Defended the fortress at Chepauk against RCB.", champion: true },
-          { year: 2012, event: "Runners-Up. Raina's heroics not enough in final.", champion: false },
-          { year: 2018, event: "Back from ban. Champions again. Watson 117*.", champion: true },
+          { year: 2011, event: "Runners-Up. Raina's heroics not enough in final.", champion: false },
+          { year: 2011, event: "CLT20 Champions — global glory for the yellow army.", champion: true },
+          { year: 2018, event: "Back from ban. Champions again. Dhoni magic. Watson 117*.", champion: true },
           { year: 2019, event: "Runners-Up. Mumbai wins on last-ball thriller.", champion: false },
-          { year: 2021, event: "4th title. Beat KKR in final. Faf & Rutu shone.", champion: true },
-          { year: 2023, event: "5th title — superover drama vs GT. Jadeja magic.", champion: true },
+          { year: 2020, event: "Rare miss. Finished 6th. COVID bubble season.", champion: false },
+          { year: 2021, event: "4th title. Beat KKR in final. Faf & Gaikwad shone.", champion: true },
+          { year: 2022, event: "Mega auction. New squad. Jadeja leads briefly.", champion: false },
+          { year: 2023, event: "5th title — drama vs GT. Dhoni final-over magic.", champion: true },
+          { year: 2024, event: "Runners-Up. KKR wins in Ahmedabad. Gaikwad leads.", champion: false },
+          { year: 2025, event: "Mega auction. Rebuilding with mix of youth.", champion: false },
           { year: 2026, event: "IPL 2026 — The Hunt For Six. Season ongoing.", champion: false },
         ].map((item, i) => (
           <div key={i} className={`flex-none w-[240px] relative px-6 group ${item.champion ? 'is-champion' : ''}`}>
@@ -573,36 +580,38 @@ const Timeline = () => {
 const Fixtures = () => (
   <section id="fixtures" className="section-pad bg-csk-bg2">
     <div className="max-w-7xl mx-auto px-6">
-      <div className="section-tag">Match Center</div>
-      <h2 className="section-title mb-12">Upcoming <span className="text-csk-yellow">Battles</span></h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-12">
+      <div className="section-tag">Schedule</div>
+      <h2 className="section-title mb-12">2026 <span className="text-csk-yellow">Fixtures</span></h2>
+      <div className="fixtures-list mt-12">
         {[
-          { opponent: "KKR", date: "APR 14", time: "7:30 PM", venue: "Chepauk, Chennai", logo: "https://upload.wikimedia.org/wikipedia/en/4/4c/Kolkata_Knight_Riders_Logo.svg" },
-          { opponent: "MI", date: "APR 18", time: "7:30 PM", venue: "Wankhede, Mumbai", logo: "https://upload.wikimedia.org/wikipedia/en/c/cd/Mumbai_Indians_Logo.svg" },
-          { opponent: "RCB", date: "APR 22", time: "7:30 PM", venue: "Chepauk, Chennai", logo: "https://upload.wikimedia.org/wikipedia/en/2/24/Royal_Challengers_Bangalore_Logo.svg" },
+          { opponent: "RR", date: "MAR 23", time: "7:30 PM", venue: "Sawai Mansingh Stadium", status: "WON" },
+          { opponent: "PBKS", date: "APR 03", time: "3:30 PM", venue: "M.A. Chidambaram Stadium", status: "LOST" },
+          { opponent: "RCB", date: "APR 05", time: "7:30 PM", venue: "M. Chinnaswamy Stadium", status: "LOST" },
+          { opponent: "KKR", date: "APR 14", time: "7:30 PM", venue: "M.A. Chidambaram Stadium", status: "UPCOMING" },
+          { opponent: "DC", date: "APR 19", time: "3:30 PM", venue: "M.A. Chidambaram Stadium", status: "UPCOMING" },
         ].map((match, i) => (
-          <div key={i} className="bg-csk-bg3 border border-csk-yellow/10 p-8 relative group hover:border-csk-yellow/40 transition-all">
-            <div className="flex justify-between items-center mb-8">
-              <div className="flex flex-col">
-                <span className="font-heading font-black text-3xl text-white">{match.date}</span>
-                <span className="text-[10px] font-bold tracking-[2px] text-csk-muted uppercase">{match.time}</span>
+          <div key={i} className="fixture-row reveal">
+            <div className="fixture-team">
+              <div className="team-badge">CSK</div>
+              <div className="fixture-name">Chennai Super Kings</div>
+            </div>
+            <div className="fixture-vs">VS</div>
+            <div className={`fixture-team ${['RR', 'PBKS', 'KKR'].includes(match.opponent) ? 'right' : ''}`}>
+              <div className="team-badge blue">{match.opponent}</div>
+              <div className="fixture-name">
+                {match.opponent === 'RR' ? 'Rajasthan Royals' : 
+                 match.opponent === 'PBKS' ? 'Punjab Kings' : 
+                 match.opponent === 'RCB' ? 'Royal Challengers' : 
+                 match.opponent === 'KKR' ? 'Kolkata Knight Riders' : 'Delhi Capitals'}
               </div>
-              <div className="w-12 h-12 bg-csk-yellow/10 rounded-full flex items-center justify-center font-heading font-black text-csk-yellow italic">VS</div>
             </div>
-            <div className="flex items-center gap-5 mb-8">
-              <img src={match.logo} className="w-14 h-14 object-contain" alt={match.opponent} referrerPolicy="no-referrer" />
-              <div className="flex flex-col">
-                <span className="text-[10px] font-bold tracking-[2px] text-csk-muted uppercase">Opponent</span>
-                <span className="font-heading font-black text-2xl text-white uppercase">{match.opponent}</span>
-              </div>
+            <div className="fixture-meta">
+              <span className="fixture-date">{match.date} · {match.time}</span>
+              <span className="fixture-venue">{match.venue}</span>
+              <span className={`fixture-badge ${match.status === 'WON' ? 'badge-win' : match.status === 'LOST' ? 'badge-loss' : 'badge-upcoming'}`}>
+                {match.status}
+              </span>
             </div>
-            <div className="text-[11px] text-csk-muted font-medium tracking-[1px] mb-6 flex items-center gap-2">
-              <span className="w-1.5 h-1.5 bg-csk-yellow rounded-full"></span>
-              {match.venue}
-            </div>
-            <button className="w-full py-3 border border-csk-yellow/20 font-heading font-bold text-[13px] tracking-[2px] uppercase text-csk-yellow hover:bg-csk-yellow hover:text-black transition-all">
-              Book Tickets
-            </button>
           </div>
         ))}
       </div>
@@ -613,25 +622,21 @@ const Fixtures = () => (
 const ChampionshipTitles = () => (
   <section id="titles" className="section-pad bg-csk-bg">
     <div className="max-w-7xl mx-auto px-6 text-center">
-      <div className="section-tag mx-auto">Hall Of Fame</div>
-      <h2 className="section-title mb-16">The <span className="text-csk-yellow">Golden</span> Cabinet</h2>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
-        {[2010, 2011, 2018, 2021, 2023].map((year) => (
-          <div key={year} className="flex flex-col items-center group">
-            <div className="w-full aspect-[3/4] bg-csk-bg3 border border-csk-yellow/10 flex items-center justify-center mb-6 relative overflow-hidden group-hover:border-csk-yellow/40 transition-all">
-              <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(253,185,19,0.1)_0%,transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity"></div>
-              <img 
-                src="https://www.chennaisuperkings.com/CSK_WEB/assets/images/trophy-icon.png" 
-                className="w-24 h-auto relative z-[2] group-hover:scale-110 transition-transform" 
-                alt="IPL Trophy"
-                referrerPolicy="no-referrer"
-                onError={(e) => {
-                  e.currentTarget.src = "https://img.icons8.com/color/144/trophy.png";
-                }}
-              />
-            </div>
-            <div className="font-heading font-black text-3xl text-white group-hover:text-csk-yellow transition-colors">{year}</div>
-            <div className="text-[10px] font-bold tracking-[2px] text-csk-muted uppercase mt-1">IPL Champions</div>
+      <div className="section-tag mx-auto">Hall of Gold</div>
+      <h2 className="section-title mb-16">Five <span className="text-csk-yellow">Crowns</span></h2>
+      <div className="champ-grid">
+        {[
+          { year: 2010, edition: "3rd Edition", result: "vs MI — Won by 22 runs" },
+          { year: 2011, edition: "4th Edition", result: "CLT20 Champions" },
+          { year: 2018, edition: "11th Edition", result: "vs SRH — Watson 117*" },
+          { year: 2021, edition: "14th Edition", result: "vs KKR — 27 runs" },
+          { year: 2023, edition: "16th Edition", result: "vs GT — Superover" },
+        ].map((champ, i) => (
+          <div key={i} className="champ-block">
+            <div className="champ-trophy">🏆</div>
+            <div className="champ-year">{champ.year}</div>
+            <div className="champ-edition">{champ.edition}</div>
+            <div className="champ-score">{champ.result}</div>
           </div>
         ))}
       </div>
